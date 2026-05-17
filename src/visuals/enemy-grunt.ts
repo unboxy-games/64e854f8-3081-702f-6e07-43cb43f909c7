@@ -23,53 +23,53 @@ export const render: RenderScriptModule<EnemyGruntParams>['render'] = (g, params
 
   // ── Leg claws (bottom) ───────────────────────────────────────
   g.fillStyle(body, 0.9);
-  g.fillTriangle(-22, 8,  -14, 8,  -20, 19);
-  g.fillTriangle(-13, 10, -6,  10, -10, 19);
-  g.fillTriangle(6,   10,  13, 10,  10, 19);
-  g.fillTriangle(14,  8,   22, 8,   20, 19);
+  g.fillTriangle(-29, 10, -18, 10, -26, 25);
+  g.fillTriangle(-17, 13, -8,  13, -13, 25);
+  g.fillTriangle(8,   13,  17, 13,  13, 25);
+  g.fillTriangle(18,  10,  29, 10,  26, 25);
 
   // ── Body blob ────────────────────────────────────────────────
   g.fillStyle(dark, 1);
-  g.fillEllipse(0, 4, 40, 28);
+  g.fillEllipse(0, 5, 52, 36);
   g.fillStyle(body, 1);
-  g.fillEllipse(0, 3, 36, 24);
+  g.fillEllipse(0, 4, 47, 31);
 
   // ── Top dome ─────────────────────────────────────────────────
   g.fillStyle(mid, 1);
-  g.fillEllipse(0, -8, 28, 20);
+  g.fillEllipse(0, -10, 36, 26);
   g.fillStyle(hex('#66ff77'), 0.6);
-  g.fillEllipse(-4, -11, 14, 9);
+  g.fillEllipse(-5, -14, 18, 12);
 
   // ── Antennae ─────────────────────────────────────────────────
-  g.lineStyle(2, body, 1);
-  g.lineBetween(-7, -16, -10, -24);
-  g.lineBetween(7,  -16,  10, -24);
+  g.lineStyle(2.5, body, 1);
+  g.lineBetween(-9, -21, -13, -31);
+  g.lineBetween(9,  -21,  13, -31);
   g.fillStyle(hex('#ffff00'), 1);
-  g.fillCircle(-10, -25, 3);
-  g.fillCircle(10,  -25, 3);
+  g.fillCircle(-13, -33, 4);
+  g.fillCircle(13,  -33, 4);
 
   // ── Eye sockets ──────────────────────────────────────────────
   g.fillStyle(dark, 1);
-  g.fillEllipse(-9, -5, 13, 10);
-  g.fillEllipse(9,  -5, 13, 10);
+  g.fillEllipse(-12, -7, 17, 13);
+  g.fillEllipse(12,  -7, 17, 13);
   g.fillStyle(eye, 1);
-  g.fillCircle(-9, -5, 5);
-  g.fillCircle(9,  -5, 5);
+  g.fillCircle(-12, -7, 7);
+  g.fillCircle(12,  -7, 7);
   g.fillStyle(0x000000, 1);
-  g.fillCircle(-8, -5, 2);
-  g.fillCircle(10, -5, 2);
+  g.fillCircle(-10, -7, 3);
+  g.fillCircle(13,  -7, 3);
   // highlight
   g.fillStyle(0xffffff, 0.7);
-  g.fillCircle(-10, -7, 1.5);
-  g.fillCircle(8,   -7, 1.5);
+  g.fillCircle(-13, -9, 2);
+  g.fillCircle(10,  -9, 2);
 
   // ── Mouth ────────────────────────────────────────────────────
-  g.lineStyle(2, dark, 0.9);
-  g.lineBetween(-7, 5, 7, 5);
+  g.lineStyle(2.5, dark, 0.9);
+  g.lineBetween(-9, 7, 9, 7);
   g.fillStyle(dark, 0.5);
-  g.fillEllipse(0, 5, 12, 4);
+  g.fillEllipse(0, 7, 16, 5);
 
   // ── Outline ──────────────────────────────────────────────────
-  g.lineStyle(1.5, hex('#00cc22'), 0.6);
-  g.strokeEllipse(0, 3, 36, 24);
+  g.lineStyle(2, hex('#00cc22'), 0.6);
+  g.strokeEllipse(0, 4, 47, 31);
 };

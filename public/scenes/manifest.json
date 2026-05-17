@@ -27,16 +27,16 @@
       "visual": {
         "kind": "code-rendered",
         "script": "src/visuals/enemy-grunt.ts",
-        "width": 70,
-        "height": 38,
+        "width": 92,
+        "height": 50,
         "params": {
           "color": "#44ee55",
           "eyeColor": "#ffff44"
         }
       },
       "physics": {
-        "bodyW": 60,
-        "bodyH": 26
+        "bodyW": 78,
+        "bodyH": 34
       },
       "properties": {
         "hp": 3,

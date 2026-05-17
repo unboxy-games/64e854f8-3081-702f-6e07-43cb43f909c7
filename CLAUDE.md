@@ -29,5 +29,4 @@ Core mechanic: Player ship at bottom moves left/right (←/→ or A/D), shoots u
 - **Rules**: `public/rules.json` — all tunables annotated with `_meta_` for editor sliders
 
 ## What changed this turn
-- `enemy_bullet.properties.damage` is live: `onEnemyBulletHitPlayer` reads `getData('entityProperties').damage` (default 1) and passes it to `damagePlayer(amount)`; `damagePlayer` accepts an `amount` param and clamps lives to 0
-- `player_bullet.properties.damage` is live: `onBulletHitEnemy` reads `getData('entityProperties').damage` from the bullet (default 1) and subtracts that from `currentHp`; editing `damage` in the Types panel now affects both bullet types in gameplay
+- Enemy grunt scaled up ~1.3×: visual 70×38 → 92×50, physics body 60×26 → 78×34; all render-script coordinates scaled proportionally
