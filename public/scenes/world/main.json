@@ -202,6 +202,22 @@
         "kind": "sprite",
         "assetId": "square_button_19x26"
       }
+    },
+    {
+      "id": "e-mpaahnj9-57dw",
+      "kind": "sprite",
+      "transform": {
+        "x": 68.12536639027687,
+        "y": 631.5897428763516,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "visual": {
+        "kind": "sprite",
+        "assetId": "playerlife1_blue"
+      }
     }
   ]
 }
