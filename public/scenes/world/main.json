@@ -6,25 +6,35 @@
   "world": {
     "width": 1280,
     "height": 720,
-    "background": { "color": "#0d1b2a" }
+    "background": {
+      "color": "#0d1b2a"
+    }
   },
   "camera": {
     "follow": null,
-    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 720 }
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    }
   },
   "entities": [
     {
       "id": "snake",
       "kind": "code-rendered",
       "role": "snake",
-      "transform": { "x": 625, "y": 375 },
+      "transform": {
+        "x": 625,
+        "y": 375
+      },
       "visual": {
         "kind": "code-rendered",
         "script": "src/visuals/snake.ts",
         "width": 90,
         "height": 30,
         "params": {
-          "headColor": "#00ff88",
+          "headColor": "#003388",
           "bodyColorStart": "#00dc64",
           "bodyColorEnd": "#005a2d"
         }
