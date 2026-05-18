@@ -301,8 +301,12 @@ export class GameScene extends Phaser.Scene {
 
     for (let i = len - 1; i >= 0; i--) {
       const seg = this.snake[i];
-      const px  = GRID_X + seg.x * CELL;
-      const py  = GRID_Y + seg.y * CELL;
+      // Entity-relative coords: snakeGfx sits at the head's starting canvas
+      // position (625, 375). Subtracting its x/y converts absolute grid coords
+      // to the local space the Graphics object draws in.
+      // When snakeGfx is at (0,0) (fallback path) the subtraction is a no-op.
+      const px  = GRID_X + seg.x * CELL - this.snakeGfx.x;
+      const py  = GRID_Y + seg.y * CELL - this.snakeGfx.y;
 
       if (i === 0) {
         // ── Head ─────────────────────────────────────────────────────────

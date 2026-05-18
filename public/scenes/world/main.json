@@ -17,7 +17,7 @@
       "id": "snake",
       "kind": "code-rendered",
       "role": "snake",
-      "transform": { "x": 0, "y": 0 },
+      "transform": { "x": 625, "y": 375 },
       "visual": {
         "kind": "code-rendered",
         "script": "src/visuals/snake.ts",

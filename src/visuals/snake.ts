@@ -1,28 +1,36 @@
 /**
  * Render script for the snake entity.
  *
- * Draws a 3-segment preview (tail → body → head) at the snake's starting
- * grid position. This preview is visible on the start screen. When the
- * player presses a direction key the simulation calls clear() on this same
- * Graphics object and redraws the live snake each tick — no separate
- * Graphics layer is needed.
+ * Draws a 3-segment preview (tail → body → head) centred on the entity's
+ * transform, which is placed at the starting head position (grid 18,10 →
+ * canvas 625,375). All coordinates are entity-relative so dragging the
+ * entity in the editor moves the preview correctly.
+ *
+ * The same Graphics object is reused by the live simulation: once the player
+ * presses a direction key, redrawSnake() calls clear() and redraws every tick
+ * using the same entity-relative formula.
  *
  * PURE FUNCTION: no module state, no Math.random, no time-based motion.
  */
 import type { RenderScriptModule } from '@unboxy/phaser-sdk';
 
-// Mirror GameScene grid constants so the preview lands exactly on the grid.
-const CELL       = 30;
-const COLS       = 38;
-const ROWS       = 20;
+// Mirror GameScene grid constants (must stay in sync).
+const CELL        = 30;
+const COLS        = 38;
+const ROWS        = 20;
 const GAME_WIDTH  = 1280;
 const GAME_HEIGHT = 720;
 const GRID_X = Math.floor((GAME_WIDTH  - COLS * CELL) / 2); // 70
 const GRID_Y = Math.floor((GAME_HEIGHT - ROWS * CELL) / 2); // 60
 
 // Starting head position (matches initSnake).
-const START_X = Math.floor(COLS / 2) - 1; // 17
+const START_X = Math.floor(COLS / 2) - 1; // 18
 const START_Y = Math.floor(ROWS / 2);     // 10
+
+// Entity anchor = centre of the head cell.
+// Must match `transform` in world/main.json.
+const ENTITY_X = GRID_X + START_X * CELL + CELL / 2; // 625
+const ENTITY_Y = GRID_Y + START_Y * CELL + CELL / 2; // 375
 
 export interface SnakeParams extends Record<string, unknown> {
   headColor?:      string; // e.g. "#00ff88"
@@ -44,7 +52,6 @@ function hexToInt(hex: string | undefined, fallback: number): number {
   return isNaN(n) ? fallback : n;
 }
 
-/** Add dr/dg/db to each channel of a hex color, clamped at 255. */
 function lighten(hex: string | undefined, fallback: number, dr: number, dg: number, db: number): number {
   const n = hexToInt(hex, fallback);
   const r = Math.min(255, ((n >> 16) & 0xff) + dr);
@@ -70,18 +77,17 @@ export const render: RenderScriptModule<SnakeParams>['render'] = (g, params) => 
   ];
 
   for (const seg of segs) {
-    // Entity is at (0, 0) so local coords === canvas coords.
-    const px = GRID_X + seg.gx * CELL;
-    const py = GRID_Y + seg.gy * CELL;
+    // Convert absolute canvas position → entity-relative (origin = head centre).
+    const px = GRID_X + seg.gx * CELL - ENTITY_X;
+    const py = GRID_Y + seg.gy * CELL - ENTITY_Y;
 
     if (seg.kind === 'head') {
-      // Head body
       g.fillStyle(headColor, 1);
       g.fillRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 7);
       // Shine strip
       g.fillStyle(0xaaffdd, 0.35);
       g.fillRoundedRect(px + 4, py + 4, CELL - 12, 6, 3);
-      // Eyes (facing right)
+      // Eyes facing right
       const hcx = px + CELL / 2;
       const hcy = py + CELL / 2;
       g.fillStyle(0x0a1520, 1);
@@ -94,13 +100,10 @@ export const render: RenderScriptModule<SnakeParams>['render'] = (g, params) => 
     } else if (seg.kind === 'body') {
       g.fillStyle(bodyStart, 1);
       g.fillRoundedRect(px + 3, py + 3, CELL - 6, CELL - 6, 4);
-      // Scale shimmer — slightly lighter than bodyStart
-      const scaleColor = lighten(params.bodyColorStart, bodyStart, 20, 30, 20);
-      g.fillStyle(scaleColor, 0.4);
+      g.fillStyle(lighten(params.bodyColorStart, bodyStart, 20, 30, 20), 0.4);
       g.fillEllipse(px + CELL / 2, py + CELL / 2, CELL - 10, CELL - 12);
 
     } else {
-      // Tail — smaller and more rounded
       g.fillStyle(bodyEnd, 1);
       g.fillRoundedRect(px + 5, py + 5, CELL - 10, CELL - 10, 9);
     }

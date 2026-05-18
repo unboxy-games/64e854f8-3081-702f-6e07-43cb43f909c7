@@ -31,7 +31,7 @@
 ## Editable Entities
 ### `snake` (id: "snake", role: "snake") — in world/main.json
 - **kind**: code-rendered — render script: `src/visuals/snake.ts`
-- **transform**: (0, 0) — entity at canvas origin so Graphics uses absolute coords
+- **transform**: (625, 375) — head centre in canvas pixels (grid cell 18,10)
 - **visual.params**: headColor, bodyColorStart, bodyColorEnd — drive the render script preview
 - **properties**: headColor, bodyColorStart, bodyColorEnd — read by GameScene at startup
 - The render script draws a 3-segment preview visible on the start screen.
@@ -42,8 +42,9 @@
 - **GameScene.ts**: Full snake logic
   - `getEntityRegistry(this).byRole('snake')[0]` → `this.snakeGfx` + color props
   - `this.headColor`, `this.bodyStart`, `this.bodyEnd` instance vars (from entity properties)
-  - `redrawSnake()` uses instance vars, not hardcoded constants
-- **src/visuals/snake.ts**: Render script for editor preview + start-screen preview
+  - `redrawSnake()` uses **entity-relative coords**: `GRID_X + seg.x*CELL - this.snakeGfx.x`
+    (snakeGfx.x=625, snakeGfx.y=375 when entity present; 0,0 in fallback — no-op)
+- **src/visuals/snake.ts**: Render script uses same entity-relative formula (subtract ENTITY_X/Y)
 - **main.ts**: Exports `unboxyReady` promise for platform save API
 - **Grid**: COLS=38, ROWS=20, CELL=30, GRID_X=70, GRID_Y=60
 - **States**: 'start' | 'playing' | 'gameover'
@@ -55,7 +56,7 @@
 - **SPACE** to restart after Game Over
 
 ## This Turn
-- Created `src/visuals/snake.ts` render script (3-segment preview, params: headColor/bodyColorStart/bodyColorEnd)
-- Added snake entity record to `world/main.json` (kind: code-rendered, role: snake, transform (0,0), visual params + properties for colors)
-- GameScene now reads snake entity from registry → snakeGfx + color props
-- `redrawSnake()` uses `this.headColor`, `this.bodyStart`, `this.bodyEnd` instead of hardcoded constants
+- Fixed editor click hit-test: moved entity transform from (0,0) to (625,375) = head centre
+- Rewrote render script to use entity-relative coords (subtract ENTITY_X/Y)
+- Changed redrawSnake() to subtract this.snakeGfx.x/y from absolute grid coords
+  (fallback path at 0,0 is a no-op so game still works if entity is missing)
