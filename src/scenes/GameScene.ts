@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { loadWorldScene } from '@unboxy/phaser-sdk';
+import { loadWorldScene, getEntityRegistry } from '@unboxy/phaser-sdk';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config';
 import { unboxyReady } from '../main';
 
@@ -26,10 +26,30 @@ const OPPOSITE: Record<Dir, Dir> = {
 
 function ptEq(a: Pt, b: Pt): boolean { return a.x === b.x && a.y === b.y; }
 
-// ── Snake colors ─────────────────────────────────────────────────────────────
+// ── Snake color defaults (also the fallback when entity properties are absent) ─
 const HEAD_COLOR  = 0x00ff88;
 const BODY_START  = { r: 0,   g: 220, b: 100 };
 const BODY_END    = { r: 0,   g: 90,  b: 45  };
+
+// ── Entity property types & helpers ──────────────────────────────────────────
+interface SnakeColorProps {
+  headColor?:      string;
+  bodyColorStart?: string;
+  bodyColorEnd?:   string;
+}
+
+function hexToNum(hex: string | undefined, fallback: number): number {
+  if (!hex) return fallback;
+  const n = parseInt(hex.replace(/^#/, ''), 16);
+  return isNaN(n) ? fallback : n;
+}
+
+function hexToRGB(hex: string | undefined, fb: { r: number; g: number; b: number }) {
+  if (!hex) return { ...fb };
+  const n = parseInt(hex.replace(/^#/, ''), 16);
+  if (isNaN(n)) return { ...fb };
+  return { r: (n >> 16) & 0xff, g: (n >> 8) & 0xff, b: n & 0xff };
+}
 const FOOD_COLOR  = 0xff3355;
 const BORDER_COLOR = 0x00cc66;
 const GRID_LINE_COLOR = 0x1a3a4a;
@@ -51,6 +71,11 @@ export class GameScene extends Phaser.Scene {
   private bgGfx!: Phaser.GameObjects.Graphics;
   private snakeGfx!: Phaser.GameObjects.Graphics;
   private foodGfx!: Phaser.GameObjects.Graphics;
+
+  // ── Snake visual params (read from entity properties; fallback to defaults) ─
+  private headColor: number = HEAD_COLOR;
+  private bodyStart: { r: number; g: number; b: number } = { ...BODY_START };
+  private bodyEnd:   { r: number; g: number; b: number } = { ...BODY_END };
 
   // ── Timing ───────────────────────────────────────────────────────────────
   private moveTimer = 0;
@@ -83,18 +108,36 @@ export class GameScene extends Phaser.Scene {
   }
 
   async create(): Promise<void> {
-    // Load world config (dimensions, background colour, camera bounds) from
-    // data. entities: [] so this spawns nothing — the snake and food are
-    // entirely procedural and stay in code.
+    // Load world config + spawn the "snake" scene entity (render script draws
+    // the 3-segment start-screen preview; we take its Graphics over for the
+    // live simulation after the player starts).
     await loadWorldScene(this, this.sceneId);
+
+    // ── Consume the snake entity from the registry ────────────────────────
+    // The render script already drew the preview onto this Graphics object.
+    // We inherit it as snakeGfx so both the preview (start screen) and the
+    // simulation (playing state) share one Graphics layer.
+    // Entity is at (0,0) so redrawSnake()'s absolute canvas coords work as-is.
+    const registry = getEntityRegistry(this);
+    const snakeEnt = registry?.byRole('snake')[0] as Phaser.GameObjects.Graphics | undefined;
+    if (snakeEnt) {
+      this.snakeGfx = snakeEnt;
+      this.snakeGfx.setDepth(2);
+      const props = (snakeEnt.getData('entityProperties') as SnakeColorProps | null) ?? {};
+      this.headColor = hexToNum(props.headColor, HEAD_COLOR);
+      this.bodyStart = hexToRGB(props.bodyColorStart, BODY_START);
+      this.bodyEnd   = hexToRGB(props.bodyColorEnd,   BODY_END);
+    } else {
+      // Fallback: entity missing (older manifest), create Graphics manually.
+      this.snakeGfx = this.add.graphics().setDepth(2);
+    }
 
     // Background + grid (static layer)
     this.bgGfx = this.add.graphics().setDepth(0);
     this.drawStaticBackground();
 
-    // Dynamic layers
-    this.snakeGfx = this.add.graphics().setDepth(2);
-    this.foodGfx  = this.add.graphics().setDepth(3);
+    // Food layer — separate Graphics at canvas origin, depth 3
+    this.foodGfx = this.add.graphics().setDepth(3);
 
     // HUD
     this.createHUD();
@@ -263,7 +306,7 @@ export class GameScene extends Phaser.Scene {
 
       if (i === 0) {
         // ── Head ─────────────────────────────────────────────────────────
-        g.fillStyle(HEAD_COLOR, 1);
+        g.fillStyle(this.headColor, 1);
         g.fillRoundedRect(px + 2, py + 2, CELL - 4, CELL - 4, 7);
 
         // Shine on head
@@ -298,9 +341,9 @@ export class GameScene extends Phaser.Scene {
       } else {
         // ── Body / Tail ───────────────────────────────────────────────────
         const t = i / Math.max(len - 1, 1);
-        const r = Math.round(BODY_START.r + (BODY_END.r - BODY_START.r) * t);
-        const gg = Math.round(BODY_START.g + (BODY_END.g - BODY_START.g) * t);
-        const b  = Math.round(BODY_START.b + (BODY_END.b - BODY_START.b) * t);
+        const r = Math.round(this.bodyStart.r + (this.bodyEnd.r - this.bodyStart.r) * t);
+        const gg = Math.round(this.bodyStart.g + (this.bodyEnd.g - this.bodyStart.g) * t);
+        const b  = Math.round(this.bodyStart.b + (this.bodyEnd.b - this.bodyStart.b) * t);
         const col = Phaser.Display.Color.GetColor(r, gg, b);
 
         const isTail = i === len - 1;

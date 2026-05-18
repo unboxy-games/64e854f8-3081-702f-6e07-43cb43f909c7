@@ -12,5 +12,28 @@
     "follow": null,
     "bounds": { "x": 0, "y": 0, "width": 1280, "height": 720 }
   },
-  "entities": []
+  "entities": [
+    {
+      "id": "snake",
+      "kind": "code-rendered",
+      "role": "snake",
+      "transform": { "x": 0, "y": 0 },
+      "visual": {
+        "kind": "code-rendered",
+        "script": "src/visuals/snake.ts",
+        "width": 90,
+        "height": 30,
+        "params": {
+          "headColor": "#00ff88",
+          "bodyColorStart": "#00dc64",
+          "bodyColorEnd": "#005a2d"
+        }
+      },
+      "properties": {
+        "headColor": "#00ff88",
+        "bodyColorStart": "#00dc64",
+        "bodyColorEnd": "#005a2d"
+      }
+    }
+  ]
 }

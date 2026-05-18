@@ -24,28 +24,38 @@
 
 ## Scene-as-data Foundation
 - `public/scenes/manifest.json` — id: "snake-game", title: "Snake", initialScene: "main"
-- `public/scenes/world/main.json` — world 1280×720, bg #0d1b2a, camera unbounded, entities: []
+- `public/scenes/world/main.json` — world 1280×720, bg #0d1b2a, camera unbounded
 - `public/scenes/hud/game-hud.json` — empty HUD entity list (HUD drawn in GameScene code)
 - `GameScene.create()` calls `await loadWorldScene(this, this.sceneId)` — wires data plumbing
-- **Why entities: []**: All game visuals (snake, food, background) are procedurally rendered via
-  the Graphics API. The snake is a simulation (positions computed each tick); food spawns randomly;
-  the background is a multi-step programmatic drawing. No fixed-position sprites to author.
-  Adding a static decoration (e.g. a corner logo sprite) would go in world/main.json immediately.
+
+## Editable Entities
+### `snake` (id: "snake", role: "snake") — in world/main.json
+- **kind**: code-rendered — render script: `src/visuals/snake.ts`
+- **transform**: (0, 0) — entity at canvas origin so Graphics uses absolute coords
+- **visual.params**: headColor, bodyColorStart, bodyColorEnd — drive the render script preview
+- **properties**: headColor, bodyColorStart, bodyColorEnd — read by GameScene at startup
+- The render script draws a 3-segment preview visible on the start screen.
+  When gameplay begins, `redrawSnake()` takes over the same Graphics object (clears + redraws each tick).
+- **Editable knobs**: head colour, body gradient start colour, body gradient end colour
 
 ## Key Implementation Details
-- **GameScene.ts**: Full snake logic (no scene-as-data entities, all code-driven visuals)
+- **GameScene.ts**: Full snake logic
+  - `getEntityRegistry(this).byRole('snake')[0]` → `this.snakeGfx` + color props
+  - `this.headColor`, `this.bodyStart`, `this.bodyEnd` instance vars (from entity properties)
+  - `redrawSnake()` uses instance vars, not hardcoded constants
+- **src/visuals/snake.ts**: Render script for editor preview + start-screen preview
 - **main.ts**: Exports `unboxyReady` promise for platform save API
 - **Grid**: COLS=38, ROWS=20, CELL=30, GRID_X=70, GRID_Y=60
 - **States**: 'start' | 'playing' | 'gameover'
-- **Graphics layers**: bgGfx (depth 0), snakeGfx (depth 2), foodGfx (depth 3), particles (depth 4), popText (depth 5), overlays (depth 100)
-- `tsconfig.json` updated to include `"types": ["vite/client"]` (fixes import.meta.glob typing)
+- **Graphics layers**: bgGfx (depth 0), snakeGfx/entity (depth 2), foodGfx (depth 3), particles (depth 4), popText (depth 5), overlays (depth 100)
+- `tsconfig.json` includes `"types": ["vite/client"]`
 
 ## Controls
 - **Arrow keys** or **WASD** to steer
 - **SPACE** to restart after Game Over
 
 ## This Turn
-- Wired `loadWorldScene(this, this.sceneId)` into GameScene.create() — data foundation active
-- Updated manifest.json: id → "snake-game", title → "Snake"
-- Updated world/main.json: background colour matches game's dark navy base (#0d1b2a)
-- entities: [] kept honest — no authored sprite positions exist in this procedural game
+- Created `src/visuals/snake.ts` render script (3-segment preview, params: headColor/bodyColorStart/bodyColorEnd)
+- Added snake entity record to `world/main.json` (kind: code-rendered, role: snake, transform (0,0), visual params + properties for colors)
+- GameScene now reads snake entity from registry → snakeGfx + color props
+- `redrawSnake()` uses `this.headColor`, `this.bodyStart`, `this.bodyEnd` instead of hardcoded constants
