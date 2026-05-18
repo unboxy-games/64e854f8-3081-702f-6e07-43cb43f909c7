@@ -21,6 +21,27 @@
   },
   "entities": [
     {
+      "id": "apple",
+      "kind": "code-rendered",
+      "role": "apple",
+      "transform": {
+        "x": 835,
+        "y": 225
+      },
+      "visual": {
+        "kind": "code-rendered",
+        "script": "src/visuals/apple.ts",
+        "width": 38,
+        "height": 38,
+        "params": {
+          "foodColor": "#ff3355"
+        }
+      },
+      "properties": {
+        "foodColor": "#ff3355"
+      }
+    },
+    {
       "id": "snake",
       "kind": "code-rendered",
       "role": "snake",

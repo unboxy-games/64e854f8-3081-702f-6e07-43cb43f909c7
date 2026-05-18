@@ -50,7 +50,6 @@ function hexToRGB(hex: string | undefined, fb: { r: number; g: number; b: number
   if (isNaN(n)) return { ...fb };
   return { r: (n >> 16) & 0xff, g: (n >> 8) & 0xff, b: n & 0xff };
 }
-const FOOD_COLOR  = 0xff3355;
 const BORDER_COLOR = 0x00cc66;
 const GRID_LINE_COLOR = 0x1a3a4a;
 const BG_COLOR_TL = 0x0d1b2a;
@@ -76,6 +75,9 @@ export class GameScene extends Phaser.Scene {
   private headColor: number = HEAD_COLOR;
   private bodyStart: { r: number; g: number; b: number } = { ...BODY_START };
   private bodyEnd:   { r: number; g: number; b: number } = { ...BODY_END };
+
+  // ── Food visual params (read from apple entity properties; fallback below) ─
+  private foodColor: number = 0xff3355;
 
   // ── Timing ───────────────────────────────────────────────────────────────
   private moveTimer = 0;
@@ -132,12 +134,21 @@ export class GameScene extends Phaser.Scene {
       this.snakeGfx = this.add.graphics().setDepth(2);
     }
 
+    // ── Consume the apple entity from the registry ────────────────────────
+    const appleEnt = registry?.byRole('apple')[0] as Phaser.GameObjects.Graphics | undefined;
+    if (appleEnt) {
+      this.foodGfx = appleEnt;
+      this.foodGfx.setDepth(3);
+      const appleProps = (appleEnt.getData('entityProperties') as { foodColor?: string } | null) ?? {};
+      this.foodColor = hexToNum(appleProps.foodColor, 0xff3355);
+    } else {
+      // Fallback: entity missing, create Graphics manually
+      this.foodGfx = this.add.graphics().setDepth(3);
+    }
+
     // Background + grid (static layer)
     this.bgGfx = this.add.graphics().setDepth(0);
     this.drawStaticBackground();
-
-    // Food layer — separate Graphics at canvas origin, depth 3
-    this.foodGfx = this.add.graphics().setDepth(3);
 
     // HUD
     this.createHUD();
@@ -266,18 +277,21 @@ export class GameScene extends Phaser.Scene {
   private redrawFood(): void {
     const g = this.foodGfx;
     g.clear();
-    const px = GRID_X + this.food.x * CELL + CELL / 2;
-    const py = GRID_Y + this.food.y * CELL + CELL / 2;
+    // Entity-relative coords: foodGfx sits at the apple entity's canvas position.
+    // Subtracting its x/y converts absolute grid coords to the local Graphics space.
+    // When foodGfx is at (0,0) (fallback path) the subtraction is a no-op.
+    const px = GRID_X + this.food.x * CELL + CELL / 2 - this.foodGfx.x;
+    const py = GRID_Y + this.food.y * CELL + CELL / 2 - this.foodGfx.y;
     const r  = CELL / 2 - 4;
 
     // Outer glow rings
-    g.fillStyle(FOOD_COLOR, 0.15);
+    g.fillStyle(this.foodColor, 0.15);
     g.fillCircle(px, py, r + 8);
-    g.fillStyle(FOOD_COLOR, 0.30);
+    g.fillStyle(this.foodColor, 0.30);
     g.fillCircle(px, py, r + 4);
 
     // Main body
-    g.fillStyle(FOOD_COLOR, 1);
+    g.fillStyle(this.foodColor, 1);
     g.fillCircle(px, py, r);
 
     // Shiny highlight
@@ -416,7 +430,7 @@ export class GameScene extends Phaser.Scene {
   private eatEffect(): void {
     const px = GRID_X + this.food.x * CELL + CELL / 2;
     const py = GRID_Y + this.food.y * CELL + CELL / 2;
-    const colors = [0xff3355, 0xff6633, 0xffcc00, 0xff88aa];
+    const colors = [this.foodColor, 0xff6633, 0xffcc00, 0xff88aa];
 
     for (let i = 0; i < 10; i++) {
       const dot = this.add.graphics().setDepth(4);
