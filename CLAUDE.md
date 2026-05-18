@@ -22,8 +22,18 @@
 - One-shot camera flash red on death
 - HUD: SCORE / BEST / LEVEL texts
 
+## Scene-as-data Foundation
+- `public/scenes/manifest.json` — id: "snake-game", title: "Snake", initialScene: "main"
+- `public/scenes/world/main.json` — world 1280×720, bg #0d1b2a, camera unbounded, entities: []
+- `public/scenes/hud/game-hud.json` — empty HUD entity list (HUD drawn in GameScene code)
+- `GameScene.create()` calls `await loadWorldScene(this, this.sceneId)` — wires data plumbing
+- **Why entities: []**: All game visuals (snake, food, background) are procedurally rendered via
+  the Graphics API. The snake is a simulation (positions computed each tick); food spawns randomly;
+  the background is a multi-step programmatic drawing. No fixed-position sprites to author.
+  Adding a static decoration (e.g. a corner logo sprite) would go in world/main.json immediately.
+
 ## Key Implementation Details
-- **GameScene.ts**: Full snake logic (no scene-as-data, all code-driven)
+- **GameScene.ts**: Full snake logic (no scene-as-data entities, all code-driven visuals)
 - **main.ts**: Exports `unboxyReady` promise for platform save API
 - **Grid**: COLS=38, ROWS=20, CELL=30, GRID_X=70, GRID_Y=60
 - **States**: 'start' | 'playing' | 'gameover'
@@ -35,5 +45,7 @@
 - **SPACE** to restart after Game Over
 
 ## This Turn
-- Built the complete Snake game from scratch (GameScene.ts, main.ts)
-- Added all visuals, input handling, scoring, persistence, and overlays
+- Wired `loadWorldScene(this, this.sceneId)` into GameScene.create() — data foundation active
+- Updated manifest.json: id → "snake-game", title → "Snake"
+- Updated world/main.json: background colour matches game's dark navy base (#0d1b2a)
+- entities: [] kept honest — no authored sprite positions exist in this procedural game

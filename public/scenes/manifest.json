@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "unboxy-game",
-  "title": "Unboxy Game",
+  "id": "snake-game",
+  "title": "Snake",
   "version": "1.0.0",
   "initialScene": "main",
   "scenes": [

@@ -6,7 +6,7 @@
   "world": {
     "width": 1280,
     "height": 720,
-    "background": { "color": "#1a1a2e" }
+    "background": { "color": "#0d1b2a" }
   },
   "camera": {
     "follow": null,

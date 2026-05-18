@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { loadWorldScene } from '@unboxy/phaser-sdk';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config';
 import { unboxyReady } from '../main';
 
@@ -36,6 +37,8 @@ const BG_COLOR_TL = 0x0d1b2a;
 const BG_COLOR_BR = 0x112240;
 
 export class GameScene extends Phaser.Scene {
+  private sceneId!: string;
+
   // ── Snake state ─────────────────────────────────────────────────────────
   private snake: Pt[] = [];
   private dir: Dir = 'right';
@@ -69,8 +72,8 @@ export class GameScene extends Phaser.Scene {
     super({ key: 'GameScene' });
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  init(_data: unknown): void {
+  init(data: { sceneId: string }): void {
+    this.sceneId = data.sceneId ?? 'main';
     // Reset per-run state
     this.score = 0;
     this.moveTimer = 0;
@@ -79,7 +82,12 @@ export class GameScene extends Phaser.Scene {
     this.state = 'start';
   }
 
-  create(): void {
+  async create(): Promise<void> {
+    // Load world config (dimensions, background colour, camera bounds) from
+    // data. entities: [] so this spawns nothing — the snake and food are
+    // entirely procedural and stay in code.
+    await loadWorldScene(this, this.sceneId);
+
     // Background + grid (static layer)
     this.bgGfx = this.add.graphics().setDepth(0);
     this.drawStaticBackground();
