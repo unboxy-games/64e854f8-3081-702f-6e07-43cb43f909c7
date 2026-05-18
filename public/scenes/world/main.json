@@ -21,20 +21,34 @@
   },
   "entities": [
     {
-      "id": "e-mpb6kkkk-eslm",
-      "kind": "sprite",
+      "id": "tilemap-mpbs0td2-ttzr",
+      "kind": "tilemap",
       "transform": {
-        "x": 421.21675359404924,
-        "y": 409.60291212174565,
+        "x": 540.284145326482,
+        "y": 335.5628437657077,
         "rotation": 0,
         "scaleX": 1,
         "scaleY": 1,
         "depth": 10
       },
-      "visual": {
-        "kind": "sprite",
-        "assetId": "piknik_blanket"
-      }
+      "tileSize": {
+        "width": 16,
+        "height": 16
+      },
+      "size": {
+        "width": 30,
+        "height": 20
+      },
+      "layers": [
+        {
+          "id": "layer-0",
+          "name": "Ground",
+          "tilesetIds": [
+            "grass_tile_layers"
+          ],
+          "z": 0
+        }
+      ]
     }
   ]
 }
