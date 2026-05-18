@@ -346,6 +346,25 @@
         "fontSize": 24,
         "color": "#ffffff"
       }
+    },
+    {
+      "id": "e-mpagtf8k-7x6a",
+      "kind": "text",
+      "anchor": {
+        "side": "top-left",
+        "offsetX": 72,
+        "offsetY": 224
+      },
+      "layer": "base",
+      "visual": {
+        "kind": "text",
+        "source": {
+          "mode": "static",
+          "text": "New text"
+        },
+        "fontSize": 24,
+        "color": "#ffffff"
+      }
     }
   ]
 }
