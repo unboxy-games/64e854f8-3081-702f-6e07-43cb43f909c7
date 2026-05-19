@@ -25,6 +25,49 @@
       "path": "uploaded/piknik_blanket.png",
       "loadUrl": "https://unboxy-dev-local.s3.amazonaws.com/uploads/3dd75637-2dd9-490d-8b56-0feccbb18059/piknik_blanket.png",
       "kind": "image"
+    },
+    {
+      "id": "grass_tile_layers",
+      "textureKey": "grass_tile_layers",
+      "path": "uploaded/grass_tile_layers.png",
+      "kind": "image",
+      "tileset": {
+        "cellSize": {
+          "width": 16,
+          "height": 16
+        },
+        "cols": 11,
+        "rows": 7
+      }
+    },
+    {
+      "id": "soil_ground_tiles",
+      "textureKey": "soil_ground_tiles",
+      "path": "uploaded/soil_ground_tiles.png",
+      "kind": "image",
+      "tileset": {
+        "cellSize": {
+          "width": 16,
+          "height": 16
+        },
+        "cols": 11,
+        "rows": 7
+      }
+    },
+    {
+      "id": "stone_ground_tiles",
+      "textureKey": "stone_ground_tiles",
+      "path": "uploaded/stone_ground_tiles.png",
+      "kind": "image",
+      "loadUrl": "https://unboxy-dev-local.s3.amazonaws.com/uploads/3dd75637-2dd9-490d-8b56-0feccbb18059/stone_ground_tiles.png",
+      "tileset": {
+        "cellSize": {
+          "width": 16,
+          "height": 16
+        },
+        "cols": 11,
+        "rows": 7
+      }
     }
   ]
 }
