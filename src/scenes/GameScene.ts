@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { loadWorldScene, getEntityRegistry } from '@unboxy/phaser-sdk';
+import { loadWorldScene, getEntityRegistry, addTilemapCollider } from '@unboxy/phaser-sdk';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config';
 
 /**
@@ -20,8 +20,12 @@ import { GAME_WIDTH, GAME_HEIGHT } from '../config';
  * }
  * ```
  */
+const PLAYER_SPEED = 300;
+
 export class GameScene extends Phaser.Scene {
   private sceneId!: string;
+  private player!: Phaser.GameObjects.GameObject;
+  private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
 
   constructor() {
     super({ key: 'GameScene' });
@@ -44,12 +48,34 @@ export class GameScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
 
-    // Behavior wiring goes below this line. Look entities up via
-    //   const player = getEntityRegistry(this)?.byRole('player')[0];
-    // See SDK-GUIDE.md and `scenes/manifest.json`.
+    // Wire up player
+    const registry = getEntityRegistry(this);
+    const playerObj = registry?.byRole('player')[0];
+    if (playerObj) {
+      this.player = playerObj;
+      // Wire tilemap collision
+      addTilemapCollider(this, 'tilemap-mpdd2xgb-8e5h', this.player);
+    }
+
+    // Set up cursor keys
+    this.cursors = this.input.keyboard!.createCursorKeys();
   }
 
   update(_time: number, _delta: number): void {
-    // Agent-written game-loop logic. Empty by default.
+    if (!this.player || !this.cursors) return;
+
+    const body = (this.player as Phaser.GameObjects.GameObject & { body: Phaser.Physics.Arcade.Body }).body;
+    if (!body) return;
+
+    let vx = 0;
+    let vy = 0;
+
+    if (this.cursors.left.isDown) vx = -PLAYER_SPEED;
+    else if (this.cursors.right.isDown) vx = PLAYER_SPEED;
+
+    if (this.cursors.up.isDown) vy = -PLAYER_SPEED;
+    else if (this.cursors.down.isDown) vy = PLAYER_SPEED;
+
+    body.setVelocity(vx, vy);
   }
 }

@@ -21,6 +21,29 @@
   },
   "entities": [
     {
+      "id": "player-entity",
+      "kind": "primitive",
+      "role": "player",
+      "transform": {
+        "x": 640,
+        "y": 360,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 2
+      },
+      "visual": {
+        "kind": "rect",
+        "width": 32,
+        "height": 32,
+        "color": "#ff0000"
+      },
+      "physics": {
+        "bodyW": 32,
+        "bodyH": 32
+      }
+    },
+    {
       "id": "tilemap-mpdd2xgb-8e5h",
       "kind": "tilemap",
       "transform": {
