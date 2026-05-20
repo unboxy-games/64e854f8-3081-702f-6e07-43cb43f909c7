@@ -59,6 +59,9 @@ export class GameScene extends Phaser.Scene {
 
     // Set up cursor keys
     this.cursors = this.input.keyboard!.createCursorKeys();
+
+    // DEBUG: visualize all physics bodies (Phase C sub-tile collision diag)
+    this.physics.world.createDebugGraphic();
   }
 
   update(_time: number, _delta: number): void {
