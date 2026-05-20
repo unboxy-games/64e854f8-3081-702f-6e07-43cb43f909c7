@@ -30,7 +30,7 @@
         "rotation": 0,
         "scaleX": 1,
         "scaleY": 1,
-        "depth": 2
+        "depth": 20
       },
       "visual": {
         "kind": "rect",
@@ -47,8 +47,8 @@
       "id": "tilemap-mpdd2xgb-8e5h",
       "kind": "tilemap",
       "transform": {
-        "x": 390.5573790904289,
-        "y": 324.26958471775345,
+        "x": 413.8724968394991,
+        "y": 352.24772601663767,
         "rotation": 0,
         "scaleX": 1,
         "scaleY": 1,
