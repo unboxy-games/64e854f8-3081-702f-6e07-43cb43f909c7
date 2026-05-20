@@ -59,13 +59,24 @@
             "terrainTag": "stone wall"
           },
           "15": {
+            "solid": true
+          },
+          "37": {
             "solid": true,
-            "collisionRect": {
-              "x": 2,
-              "y": 0,
-              "w": 4,
-              "h": 16
-            }
+            "collisionRects": [
+              {
+                "x": 1,
+                "y": 0,
+                "w": 5,
+                "h": 13
+              },
+              {
+                "x": 4,
+                "y": 9,
+                "w": 12,
+                "h": 6
+              }
+            ]
           }
         }
       }
