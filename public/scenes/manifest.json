@@ -45,6 +45,7 @@
       "textureKey": "soil_ground_tiles",
       "path": "uploaded/soil_ground_tiles.png",
       "kind": "image",
+      "loadUrl": "https://unboxy-dev-local.s3.amazonaws.com/uploads/3dd75637-2dd9-490d-8b56-0feccbb18059/soil_ground_tiles.png",
       "tileset": {
         "cellSize": {
           "width": 16,
@@ -60,6 +61,24 @@
       "path": "uploaded/stone_ground_tiles.png",
       "kind": "image",
       "loadUrl": "https://unboxy-dev-local.s3.amazonaws.com/uploads/3dd75637-2dd9-490d-8b56-0feccbb18059/stone_ground_tiles.png",
+      "tileset": {
+        "cellSize": {
+          "width": 16,
+          "height": 16
+        },
+        "cols": 11,
+        "rows": 7
+      }
+    },
+    {
+      "id": "3b8aafc1-395b-403f-bdd2-f5eacdb71516",
+      "filename": "soil_ground_tiles.png",
+      "modality": "image",
+      "sizeBytes": 4085,
+      "url": "https://unboxy-dev-local.s3.amazonaws.com/uploads/3dd75637-2dd9-490d-8b56-0feccbb18059/soil_ground_tiles.png",
+      "uploadedAt": "2026-05-19T01:16:53.168203Z",
+      "source": "upload",
+      "ownerType": "private",
       "tileset": {
         "cellSize": {
           "width": 16,
