@@ -57,6 +57,15 @@
           "14": {
             "solid": true,
             "terrainTag": "stone wall"
+          },
+          "15": {
+            "solid": true,
+            "collisionRect": {
+              "x": 2,
+              "y": 0,
+              "w": 4,
+              "h": 16
+            }
           }
         }
       }
