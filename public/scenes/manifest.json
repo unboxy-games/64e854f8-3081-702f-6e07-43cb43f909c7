@@ -97,7 +97,8 @@
             }
           ]
         }
-      }
+      },
+      "pixelArt": true
     },
     {
       "id": "soil_ground_tiles",
