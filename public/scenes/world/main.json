@@ -21,6 +21,20 @@
   },
   "entities": [
     {
+      "id": "player-main",
+      "kind": "sprite",
+      "role": "player",
+      "assetId": "basic_character_spritesheet",
+      "transform": {
+        "x": 640,
+        "y": 360,
+        "rotation": 0,
+        "scaleX": 2,
+        "scaleY": 2,
+        "depth": 15
+      }
+    },
+    {
       "id": "tilemap-mpihwe4u-jvh3",
       "kind": "tilemap",
       "transform": {

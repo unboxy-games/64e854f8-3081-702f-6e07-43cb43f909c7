@@ -20,8 +20,12 @@ import { GAME_WIDTH, GAME_HEIGHT } from '../config';
  * }
  * ```
  */
+const PLAYER_SPEED = 160; // pixels per second
+
 export class GameScene extends Phaser.Scene {
   private sceneId!: string;
+  private player?: Phaser.GameObjects.Sprite;
+  private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
 
   constructor() {
     super({ key: 'GameScene' });
@@ -44,12 +48,53 @@ export class GameScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
 
-    // Behavior wiring goes below this line. Look entities up via
-    //   const player = getEntityRegistry(this)?.byRole('player')[0];
-    // See SDK-GUIDE.md and `scenes/manifest.json`.
+    // Set up keyboard cursor keys (arrow keys)
+    this.cursors = this.input.keyboard!.createCursorKeys();
+
+    // Grab the player sprite from the entity registry
+    const registry = getEntityRegistry(this);
+    this.player = registry?.byRole('player')[0] as Phaser.GameObjects.Sprite | undefined;
+
+    // Start facing down (idle frame 0)
+    if (this.player) {
+      this.player.setFrame(0);
+    }
   }
 
-  update(_time: number, _delta: number): void {
-    // Agent-written game-loop logic. Empty by default.
+  update(_time: number, delta: number): void {
+    if (!this.player || !this.cursors) return;
+
+    const dt = delta / 1000;
+    let vx = 0;
+    let vy = 0;
+
+    if (this.cursors.left.isDown)  { vx = -PLAYER_SPEED; }
+    else if (this.cursors.right.isDown) { vx = PLAYER_SPEED; }
+    if (this.cursors.up.isDown)    { vy = -PLAYER_SPEED; }
+    else if (this.cursors.down.isDown)  { vy = PLAYER_SPEED; }
+
+    // Diagonal normalisation
+    if (vx !== 0 && vy !== 0) {
+      const norm = 1 / Math.SQRT2;
+      vx *= norm;
+      vy *= norm;
+    }
+
+    this.player.x += vx * dt;
+    this.player.y += vy * dt;
+
+    // Play walk animation matching movement direction; stop when idle
+    if (vx < 0) {
+      this.player.play('walk-left', true);
+    } else if (vx > 0) {
+      this.player.play('walk-right', true);
+    } else if (vy < 0) {
+      this.player.play('walk-up', true);
+    } else if (vy > 0) {
+      this.player.play('walk-down', true);
+    } else {
+      // Idle — stop on current direction's first frame
+      this.player.anims.stop();
+    }
   }
 }
