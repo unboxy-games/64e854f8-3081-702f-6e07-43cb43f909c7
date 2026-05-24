@@ -20,6 +20,55 @@
   ],
   "assets": [
     {
+      "id": "basic_character_spritesheet",
+      "textureKey": "basic_character_spritesheet",
+      "path": "uploaded/basic_character_spritesheet.png",
+      "kind": "spritesheet",
+      "spriteSheetConfig": {
+        "frameWidth": 48,
+        "frameHeight": 48
+      },
+      "fps": 8,
+      "animations": [
+        {
+          "name": "walk-down",
+          "from": 0,
+          "to": 3,
+          "loop": true
+        },
+        {
+          "name": "walk-up",
+          "from": 4,
+          "to": 7,
+          "loop": true
+        },
+        {
+          "name": "walk-left",
+          "from": 8,
+          "to": 11,
+          "loop": true
+        },
+        {
+          "name": "walk-right",
+          "from": 12,
+          "to": 15,
+          "loop": true
+        }
+      ],
+      "pixelArt": true,
+      "hitbox": {
+        "kind": "rect",
+        "x": 19,
+        "y": 28,
+        "w": 8,
+        "h": 4
+      },
+      "depthAnchor": {
+        "x": 23,
+        "y": 31
+      }
+    },
+    {
       "id": "grass_tiles_v2",
       "textureKey": "grass_tiles_v2",
       "path": "uploaded/grass_tiles_v2.png",
@@ -134,19 +183,24 @@
                 "31": 11,
                 "64": 35,
                 "65": 40,
-                "69": 34,
+                "68": 34,
+                "69": 41,
                 "71": 39,
                 "80": 7,
                 "81": 51,
-                "85": 8,
+                "84": 8,
+                "85": 52,
                 "87": 42,
-                "93": 6,
+                "92": 6,
+                "93": 31,
                 "95": 50,
                 "112": 2,
                 "113": 29,
-                "117": 5,
+                "116": 5,
+                "117": 32,
                 "119": 20,
-                "125": 1,
+                "124": 1,
+                "125": 30,
                 "127": 28,
                 "193": 24,
                 "197": 38,

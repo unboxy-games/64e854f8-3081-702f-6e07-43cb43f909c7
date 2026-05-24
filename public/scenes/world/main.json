@@ -11,7 +11,7 @@
     }
   },
   "camera": {
-    "follow": null,
+    "follow": "player",
     "bounds": {
       "x": 0,
       "y": 0,
@@ -20,6 +20,21 @@
     }
   },
   "entities": [
+    {
+      "id": "player",
+      "kind": "sprite",
+      "role": "player",
+      "assetId": "basic_character_spritesheet",
+      "frame": 0,
+      "transform": {
+        "x": 500,
+        "y": 360,
+        "rotation": 0,
+        "scaleX": 2,
+        "scaleY": 2,
+        "depth": 20
+      }
+    },
     {
       "id": "tilemap-mpj3p14j-309w",
       "kind": "tilemap",
