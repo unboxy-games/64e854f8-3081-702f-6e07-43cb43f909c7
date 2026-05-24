@@ -87,6 +87,120 @@
         },
         "cols": 11,
         "rows": 7,
+        "tiles": {
+          "0": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 1,
+                "y": 1,
+                "w": 15,
+                "h": 4
+              },
+              {
+                "x": 1,
+                "y": 5,
+                "w": 5,
+                "h": 11
+              }
+            ]
+          },
+          "1": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 0,
+                "y": 1,
+                "w": 16,
+                "h": 5
+              }
+            ]
+          },
+          "2": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 0,
+                "y": 1,
+                "w": 16,
+                "h": 4
+              },
+              {
+                "x": 9,
+                "y": 5,
+                "w": 6,
+                "h": 11
+              }
+            ]
+          },
+          "11": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 1,
+                "y": 0,
+                "w": 4,
+                "h": 16
+              }
+            ]
+          },
+          "13": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 10,
+                "y": 0,
+                "w": 5,
+                "h": 16
+              }
+            ]
+          },
+          "22": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 1,
+                "y": 0,
+                "w": 5,
+                "h": 15
+              },
+              {
+                "x": 1,
+                "y": 9,
+                "w": 15,
+                "h": 6
+              }
+            ]
+          },
+          "23": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 0,
+                "y": 10,
+                "w": 16,
+                "h": 5
+              }
+            ]
+          },
+          "24": {
+            "solid": true,
+            "collisionRects": [
+              {
+                "x": 10,
+                "y": 0,
+                "w": 5,
+                "h": 15
+              },
+              {
+                "x": 0,
+                "y": 9,
+                "w": 15,
+                "h": 6
+              }
+            ]
+          }
+        },
         "autotile": {
           "kind": "wang-8bit",
           "terrains": [
