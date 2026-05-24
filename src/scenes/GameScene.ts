@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { loadWorldScene, getEntityRegistry } from '@unboxy/phaser-sdk';
+import { loadWorldScene, getEntityRegistry, applyAssetHitbox, getManifest, addTilemapCollider } from '@unboxy/phaser-sdk';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config';
 
 /**
@@ -57,15 +57,32 @@ export class GameScene extends Phaser.Scene {
       this.playerSprite = playerObj;
       // Start with idle facing-down frame
       this.playerSprite.setFrame(0);
+
+      // Add Arcade physics body
+      this.physics.add.existing(this.playerSprite);
+      const manifest = getManifest(this);
+      const asset = manifest?.assets.find(a => a.id === 'basic_character_spritesheet');
+      if (asset?.hitbox) {
+        // Use vision-authored hitbox metadata (foot-area rect)
+        applyAssetHitbox(this.playerSprite, asset);
+      } else {
+        // Fallback: narrow foot rectangle centered on sprite
+        (this.playerSprite.body as Phaser.Physics.Arcade.Body).setSize(20, 10);
+        (this.playerSprite.body as Phaser.Physics.Arcade.Body).setOffset(14, 34);
+      }
+      (this.playerSprite.body as Phaser.Physics.Arcade.Body).setCollideWorldBounds(true);
+
+      // Wire collision against the grass tilemap boundary tiles
+      addTilemapCollider(this, 'tilemap-mpj3p14j-309w', this.playerSprite);
     }
   }
 
-  update(_time: number, delta: number): void {
+  update(_time: number, _delta: number): void {
     const player = this.playerSprite;
-    if (!player || !this.cursors) return;
+    if (!player || !this.cursors || !player.body) return;
 
-    const dt = delta / 1000;
     const speed = this.PLAYER_SPEED;
+    const body = player.body as Phaser.Physics.Arcade.Body;
 
     let dx = 0;
     let dy = 0;
@@ -76,9 +93,8 @@ export class GameScene extends Phaser.Scene {
     if (this.cursors.up.isDown)         dy = -1;
     else if (this.cursors.down.isDown)  dy =  1;
 
-    // Move
-    player.x += dx * speed * dt;
-    player.y += dy * speed * dt;
+    // Use velocity so Arcade physics collision resolution works correctly
+    body.setVelocity(dx * speed, dy * speed);
 
     // Play the correct directional animation, or stop when idle
     if (dx < 0) {
