@@ -335,6 +335,46 @@
         }
       },
       "pixelArt": true
+    },
+    {
+      "id": "water_animated_tile",
+      "textureKey": "water_animated_tile",
+      "path": "uploaded/water_animated_tile.png",
+      "kind": "image",
+      "loadUrl": "https://unboxy-dev-local.s3.amazonaws.com/uploads/81456354-2161-4425-a455-cccc84cf613a/water_animated_tile.png",
+      "tileset": {
+        "cellSize": {
+          "width": 16,
+          "height": 16
+        },
+        "cols": 4,
+        "rows": 1,
+        "animations": [
+          {
+            "id": "animation-2",
+            "rootTileIndex": 0,
+            "frames": [
+              {
+                "tileIndex": 0,
+                "duration": 250
+              },
+              {
+                "tileIndex": 1,
+                "duration": 250
+              },
+              {
+                "tileIndex": 2,
+                "duration": 250
+              },
+              {
+                "tileIndex": 3,
+                "duration": 250
+              }
+            ]
+          }
+        ]
+      },
+      "pixelArt": true
     }
   ]
 }
