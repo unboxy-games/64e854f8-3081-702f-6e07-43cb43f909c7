@@ -44,7 +44,7 @@
         "rotation": 0,
         "scaleX": 1,
         "scaleY": 1,
-        "depth": 10
+        "depth": 17.5
       },
       "tileSize": {
         "width": 16,
@@ -2032,8 +2032,8 @@
       "id": "tilemap-mpjvc1zk-c1be",
       "kind": "tilemap",
       "transform": {
-        "x": 416,
-        "y": 504,
+        "x": 643.3223980534343,
+        "y": 360.61202584321836,
         "rotation": 0,
         "scaleX": 1,
         "scaleY": 1,
