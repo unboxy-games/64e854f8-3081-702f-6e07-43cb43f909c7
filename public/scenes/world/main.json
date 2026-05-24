@@ -6,11 +6,154 @@
   "world": {
     "width": 1280,
     "height": 720,
-    "background": { "color": "#1a1a2e" }
+    "background": {
+      "color": "#1a1a2e"
+    }
   },
   "camera": {
     "follow": null,
-    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 720 }
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    }
   },
-  "entities": []
+  "entities": [
+    {
+      "id": "tilemap-mpj1f3dn-zq5o",
+      "kind": "tilemap",
+      "transform": {
+        "x": 458.8561028136623,
+        "y": 335.1256875314157,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "tileSize": {
+        "width": 16,
+        "height": 16
+      },
+      "size": {
+        "width": 45,
+        "height": 31
+      },
+      "layers": [
+        {
+          "id": "layer-0",
+          "name": "Ground",
+          "tilesetIds": [
+            "grass_tiles_v2"
+          ],
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "tilemap-mpj1zfxl-u8p4",
+      "kind": "tilemap",
+      "transform": {
+        "x": 320,
+        "y": 288,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "tileSize": {
+        "width": 16,
+        "height": 16
+      },
+      "size": {
+        "width": 30,
+        "height": 20
+      },
+      "layers": [
+        {
+          "id": "layer-0",
+          "name": "Ground",
+          "tilesetIds": [
+            "grass_tiles_v2"
+          ],
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "tilemap-mpj1zvla-6bd7",
+      "kind": "tilemap",
+      "transform": {
+        "x": 352,
+        "y": 312,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "tileSize": {
+        "width": 16,
+        "height": 16
+      },
+      "size": {
+        "width": 30,
+        "height": 20
+      },
+      "layers": [
+        {
+          "id": "layer-0",
+          "name": "Ground",
+          "tilesetIds": [
+            "grass_tiles_v2"
+          ],
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "tilemap-mpj26279-z1vk",
+      "kind": "tilemap",
+      "transform": {
+        "x": 344,
+        "y": 344,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "tileSize": {
+        "width": 16,
+        "height": 16
+      },
+      "size": {
+        "width": 30,
+        "height": 20
+      },
+      "layers": [
+        {
+          "id": "layer-0",
+          "name": "Ground",
+          "tilesetIds": [
+            "grass_tiles_v2"
+          ],
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "e-mpj26rir-h35x",
+      "kind": "rect",
+      "transform": {
+        "x": 248,
+        "y": 408,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth": 10
+      },
+      "width": 64,
+      "height": 64,
+      "fillColor": "#4662D8"
+    }
+  ]
 }
